@@ -21,8 +21,12 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
+import java.net.URI;
+import java.net.URL;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.ResourceBundle;
 
 public class MainControllerTest {
 
@@ -43,12 +47,15 @@ public class MainControllerTest {
     }
 
     @Test
-    public void initializeControllerTest() {
+    public void initializeControllerTest() throws Exception {
         doNothing().when(controller).setAPIServices();
         doNothing().when(controller).setTpModels();
         doNothing().when(controller).setCbLines();
 
-        controller.initialize(null, null);
+        URL url = URI.create("file://test.xml").toURL();
+        ResourceBundle rb = mock(ResourceBundle.class);
+
+        controller.initialize(url, rb);
 
         verify(controller).setAPIServices();
         verify(controller).setTpModels();

@@ -1,11 +1,8 @@
 package com.eletra.service;
 
 import com.eletra.dto.LineDTO;
+import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
@@ -14,21 +11,23 @@ import org.springframework.web.client.RestTemplate;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.net.URI;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class LineServiceTest {
     private static final String API_URL = LineService.API_URL;
 
-    @Mock
     private RestTemplate restTemplate;
-
-    @InjectMocks
     private LineService lineService;
+
+    @Before
+    public void setUp() {
+        restTemplate = mock(RestTemplate.class);
+        lineService = spy(LineService.class);
+        lineService.restTemplate = restTemplate;
+    }
 
     @Test
     public void getAllLinesShouldReturnListOfLines() throws Exception {
